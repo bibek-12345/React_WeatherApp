@@ -35,8 +35,9 @@ export default function SearchBox({updateInfo}) {
     }
 
     let handleSubmit = async (event) => {
+        event.preventDefault();
         try {
-            event.preventDefault();
+            setError(false);
             setCity("");
             let newInfo = await getWeatherInfo();
             updateInfo(newInfo);
